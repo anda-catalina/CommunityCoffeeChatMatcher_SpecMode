@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "enabled": true,
+  "name": "Run tests after task completion",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "{\n  \"name\": \"Run Tests After Task\",\n  \"version\": \"1.0.0\",\n  \"when\": {\n    \"type\": \"postTaskExecution\"\n  },\n  \"then\": {\n    \"type\": \"runCommand\",\n    \"command\": \"python -m pytest tests/ -v\"\n  }\n}"
+  }
+}

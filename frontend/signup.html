@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anda's Coffee Chat Matcher — Inscription</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav-bar" role="navigation" aria-label="Main navigation" style="justify-content: center;">
+    <span class="nav-link" style="font-weight: 700;" aria-current="page">☕ Anda's Coffee Chat Matcher</span>
+  </nav>
+
+  <div id="eventBanner" class="event-banner" role="banner">
+    <span class="event-banner-text">Chargement…</span>
+  </div>
+
+  <div class="container">
+    <header class="page-header">
+      <p>Une mise en relation informelle entre participants de l’événement.</p>
+    </header>
+
+    <div id="confirmationMessage" class="message message-success" role="status" aria-live="polite"></div>
+    <div id="errorMessage" class="message message-error" role="alert" aria-live="assertive"></div>
+
+    <form id="signupForm" class="card hidden" novalidate>
+      <div class="form-group">
+        <label for="nameInput">Votre nom</label>
+        <input
+          type="text"
+          id="nameInput"
+          class="form-input"
+          placeholder="ex. Anda-Catalina Giraud"
+          maxlength="100"
+          required
+          autocomplete="name"
+          aria-required="true"
+        >
+        <div id="nameError" class="field-error" role="alert"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="emailInput">Adresse e-mail</label>
+        <input
+          type="email"
+          id="emailInput"
+          class="form-input"
+          placeholder="ex. anda@pucci.ai"
+          maxlength="254"
+          required
+          autocomplete="email"
+          aria-required="true"
+        >
+        <div id="emailError" class="field-error" role="alert"></div>
+      </div>
+
+      <div class="form-group">
+        <label id="domainsLabel">Domaines d'intérêt (sélectionnez au moins 2)</label>
+        <div
+          id="domainChips"
+          class="domain-chips"
+          role="group"
+          aria-labelledby="domainsLabel"
+        ></div>
+        <div id="domainsError" class="field-error" role="alert"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="consent-label">
+          <input type="checkbox" id="consentCheckbox" required aria-required="true">
+          <span>J'accepte que mon adresse email soit partagée avec la personne avec qui je serai matché(e) pour le coffee chat.</span>
+        </label>
+        <div id="consentError" class="field-error" role="alert"></div>
+        <label class="consent-label" style="margin-top: 4px;">
+          <input type="checkbox" id="disclaimerCheckbox" required aria-required="true">
+          <span>Je comprends que cette initiative est indépendante et n'est pas affiliée, sponsorisée ou organisée par Amazon Web Services (AWS).</span>
+        </label>
+        <div id="disclaimerError" class="field-error" role="alert"></div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn btn-accent btn-block">
+        S'inscrire
+      </button>
+    </form>
+  </div>
+
+  <style>
+    .field-error {
+      color: var(--color-error);
+      font-size: var(--font-size-sm);
+      margin-top: var(--space-xs);
+      min-height: 1.2em;
+    }
+  </style>
+
+  <script src="config.js"></script>
+  <script src="signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\agiraud\Documents\projects\kiro\Paris\CommunityCoffeeChatMatcher_SpecMode\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\agiraud\Documents\projects\kiro\Paris\CommunityCoffeeChatMatcher_SpecMode
+plugins: hypothesis-6.151.9, typeguard-2.13.3
+collecting ... collected 3 items
+
+tests/test_integration.py::TestMultiEventIsolation::test_signups_are_isolated_between_events PASSED [ 33%]
+tests/test_integration.py::TestMultiEventIsolation::test_results_and_export_are_isolated_between_events PASSED [ 66%]
+tests/test_integration.py::TestMultiEventIsolation::test_reset_only_clears_target_event PASSED [100%]
+
+============================== 3 passed in 6.61s ==============================

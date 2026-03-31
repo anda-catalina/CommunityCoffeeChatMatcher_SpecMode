@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\agiraud\Documents\projects\kiro\Paris\CommunityCoffeeChatMatcher_SpecMode\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\agiraud\Documents\projects\kiro\Paris\CommunityCoffeeChatMatcher_SpecMode
+plugins: hypothesis-6.151.9, typeguard-2.13.3
+collecting ... collected 26 items
+
+tests/test_integration.py::TestFullSignupFlow::test_signup_then_list_includes_new_attendee PASSED [  3%]
+tests/test_integration.py::TestFullSignupFlow::test_signup_list_excludes_email PASSED [  7%]
+tests/test_integration.py::TestFullSignupFlow::test_multiple_signups_all_appear_in_list PASSED [ 11%]
+tests/test_integration.py::TestFullMatchFlow::test_match_then_results_returns_anonymized_pairs PASSED [ 15%]
+tests/test_integration.py::TestFullMatchFlow::test_results_avatars_have_valid_format PASSED [ 19%]
+tests/test_integration.py::TestFullMatchFlow::test_match_produces_correct_pair_count PASSED [ 23%]
+tests/test_integration.py::TestDuplicateEmailPrevention::test_duplicate_email_returns_409 PASSED [ 26%]
+tests/test_integration.py::TestDuplicateEmailPrevention::test_duplicate_does_not_increase_attendee_count PASSED [ 30%]
+tests/test_integration.py::TestDuplicateEmailPrevention::test_duplicate_preserves_original_record PASSED [ 34%]
+tests/test_integration.py::TestExportMatchesFlow::test_export_returns_correct_attendee_details PASSED [ 38%]
+tests/test_integration.py::TestResetFlow::test_reset_clears_tables_and_archives_history PASSED [ 42%]
+tests/test_integration.py::TestEventConfigFlow::test_event_config_round_trip PASSED [ 46%]
+tests/test_integration.py::TestEventConfigFlow::test_event_config_default_when_not_set PASSED [ 50%]
+tests/test_integration.py::TestHistoryFlow::test_history_returns_multiple_event_summaries PASSED [ 53%]
+tests/test_integration.py::TestMultiEventIsolation::test_signups_are_isolated_between_events PASSED [ 57%]
+tests/test_integration.py::TestMultiEventIsolation::test_results_and_export_are_isolated_between_events PASSED [ 61%]
+tests/test_integration.py::TestMultiEventIsolation::test_reset_only_clears_target_event PASSED [ 65%]
+tests/test_export_completeness_property.py::TestExportCompletenessProperty::test_export_returns_one_record_per_match PASSED [ 69%]
+tests/test_export_completeness_property.py::TestExportCompletenessProperty::test_export_records_contain_correct_match_ids PASSED [ 73%]
+tests/test_export_completeness_property.py::TestExportCompletenessProperty::test_export_records_have_correct_attendee_details PASSED [ 76%]
+tests/test_export_completeness_property.py::TestExportCompletenessProperty::test_export_records_have_correct_shared_domains PASSED [ 80%]
+tests/test_export_completeness_property.py::TestExportCompletenessProperty::test_export_records_have_no_missing_fields PASSED [ 84%]
+tests/test_signup_persistence_property.py::TestSignupPersistenceProperty::test_signup_round_trip_preserves_data PASSED [ 88%]
+tests/test_duplicate_email_property.py::TestDuplicateEmailPreventionProperty::test_duplicate_email_returns_409_and_count_unchanged PASSED [ 92%]
+tests/test_duplicate_email_property.py::TestDuplicateEmailPreventionProperty::test_duplicate_email_original_record_unchanged PASSED [ 96%]
+tests/test_results_pii_exclusion_property.py::TestResultsPiiExclusionProperty::test_results_never_contain_name_or_email PASSED [100%]
+
+======================= 26 passed in 197.35s (0:03:17) ========================

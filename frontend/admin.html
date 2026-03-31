@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anda's Coffee Chat Matcher — Admin</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>body.auth-pending { visibility: hidden; }</style>
+</head>
+<body class="auth-pending">
+  <nav class="nav-bar" role="navigation" aria-label="Main navigation">
+    <a href="signup.html" class="nav-link">☕ Sign Up</a>
+    <a href="admin.html" class="nav-link" aria-current="page">Admin</a>
+    <a href="match.html" class="nav-link">Match</a>
+    <a href="results.html" class="nav-link">Results</a>
+  </nav>
+
+  <div class="container">
+    <header class="page-header">
+      <h1>Admin Dashboard</h1>
+      <p>Manage events, import data, and view history</p>
+    </header>
+
+    <div id="errorMessage" class="message message-error" role="alert" aria-live="assertive"></div>
+
+    <!-- Create Event Section -->
+    <section id="createEventSection" class="card">
+      <h2 class="text-center">Create Event</h2>
+      <div class="form-group">
+        <label for="newEventNameInput">Event Name</label>
+        <div style="display: flex; gap: 8px; align-items: flex-start;">
+          <input type="text" id="newEventNameInput" class="form-input" maxlength="200" placeholder="e.g. AWS Summit Paris 2026">
+          <button id="createEventBtn" class="btn btn-primary" style="white-space: nowrap;">+ Create Event</button>
+        </div>
+        <div id="createEventError" class="field-error" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- Active Events List Section -->
+    <section id="eventsSection" class="card">
+      <h2 class="text-center">Active Events</h2>
+      <div id="eventsLoading" class="text-center mt-md">
+        <span class="spinner" role="status" aria-label="Loading events"></span>
+      </div>
+      <div id="eventsEmpty" class="empty-state hidden">
+        <p>No events yet. Create one above to get started.</p>
+      </div>
+      <div id="eventsList" class="hidden"></div>
+    </section>
+
+    <!-- Event Detail Section (shown when an event is selected) -->
+    <section id="eventDetailSection" class="card hidden">
+      <h2 id="eventDetailTitle" class="text-center"></h2>
+      <div id="eventDetailStatus" class="mt-md"></div>
+      <div id="eventDetailActions" class="mt-md" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;"></div>
+
+      <!-- Import subsection -->
+      <div class="mt-lg">
+        <h3 class="text-center">Import Test Data</h3>
+        <div class="text-center mt-md">
+          <label for="importFileInput" class="btn btn-primary">Import JSON</label>
+          <input type="file" id="importFileInput" accept=".json" class="hidden">
+        </div>
+        <div id="importProgress" class="text-center mt-md hidden">
+          <p id="importProgressText"></p>
+        </div>
+        <div id="importResult" class="mt-md hidden" role="status"></div>
+      </div>
+    </section>
+
+    <!-- Past Events (History) Section -->
+    <section id="historySection" class="card">
+      <h2 class="text-center">Archived Events</h2>
+      <div id="historyEmpty" class="empty-state">
+        <p>No archived events recorded.</p>
+      </div>
+      <div id="historyList" class="hidden"></div>
+    </section>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="config.js"></script>
+  <script src="nav.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

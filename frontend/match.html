@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anda's Coffee Chat Matcher — Match</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>body.auth-pending { visibility: hidden; }</style>
+</head>
+<body class="auth-pending">
+  <nav class="nav-bar" role="navigation" aria-label="Main navigation">
+    <a href="signup.html" class="nav-link">☕ Sign Up</a>
+    <a href="admin.html" class="nav-link">Admin</a>
+    <a href="match.html" class="nav-link" aria-current="page">Match</a>
+    <a href="results.html" class="nav-link">Results</a>
+  </nav>
+
+  <div id="eventBanner" class="event-context-banner" role="status">
+    <span id="eventBannerText">Loading event…</span>
+  </div>
+
+  <div class="container container-wide">
+    <header class="page-header">
+      <h1>Match Attendees</h1>
+      <p>Review signups and trigger matching</p>
+    </header>
+
+    <div id="errorMessage" class="message message-error" role="alert" aria-live="assertive"></div>
+
+    <!-- Signup overview section -->
+    <section id="signupSection" class="card">
+      <h2 id="signupHeading" class="text-center">Registered Attendees</h2>
+      <div id="loadingSpinner" class="text-center mt-md">
+        <span class="spinner" role="status" aria-label="Loading attendees"></span>
+      </div>
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">☕</div>
+        <p>No attendees have signed up yet.</p>
+      </div>
+      <div id="avatarGrid" class="avatar-grid" role="list" aria-label="Registered attendees"></div>
+      <div class="text-center mt-lg">
+        <button id="matchBtn" class="btn btn-accent" disabled>
+          Match Attendees
+        </button>
+      </div>
+    </section>
+
+    <!-- Animation section (hidden until match triggered) -->
+    <section id="animationSection" class="hidden">
+      <div id="animationPool" class="animation-pool" role="img" aria-label="Match animation"></div>
+      <div id="matchRevealList" class="match-grid mt-lg" role="list" aria-label="Match results"></div>
+      <div id="postMatchActions" class="text-center mt-lg hidden">
+        <a href="results.html" class="btn btn-primary">View Results →</a>
+        <button id="exportCsvBtn" class="btn btn-primary" style="margin-left: 12px;">Export CSV</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="config.js"></script>
+  <script src="nav.js"></script>
+  <script src="match.js"></script>
+</body>
+</html>
